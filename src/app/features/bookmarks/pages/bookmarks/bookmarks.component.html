@@ -1,0 +1,69 @@
+<div class="page-container">
+  <h1 class="page-title">Bookmarks</h1>
+
+  <!-- Search -->
+  <div class="search-container">
+    <div class="search-input-wrapper">
+      <i class="bi bi-search search-icon"></i>
+      <input type="text" [(ngModel)]="searchTerm"
+             class="search-input"
+             placeholder="Search bookmarks">
+    </div>
+  </div>
+
+  <!-- Repository List -->
+  <div class="card">
+    <table class="bookmarks-table" *ngIf="(favorites$ | async) as favs">
+      <thead>
+        <tr>
+          <th class="header-cell">Repository</th>
+          <th class="header-cell">Language</th>
+          <th class="header-cell">Stars</th>
+          <th class="header-cell">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="table-row" *ngFor="let repo of favs | bookmarkFilter:searchTerm" (click)="goToDetails(repo)">
+          <td class="repository-cell" data-label="Repository">
+            <div class="repository-info">
+              <div class="repository-name">{{ repo.full_name }}</div>
+              <div class="repository-description">{{ repo.description }}</div>
+            </div>
+          </td>
+          <td class="language-cell" data-label="Language">
+            <div class="language-info">
+              <span class="language-dot" [style.backgroundColor]="getLanguageColor(repo.language)"></span>
+              <span class="language-text">{{ repo.language || 'Unknown' }}</span>
+            </div>
+          </td>
+          <td class="stars-cell" data-label="Stars">
+            <div class="stars-info">
+              <i class="bi bi-star-fill star-icon"></i>
+              <span class="stars-count">{{ repo.stargazers_count | number }}</span>
+            </div>
+          </td>
+          <td class="actions-cell" data-label="Actions">
+            <div class="actions">
+              <button class="remove-btn" (click)="removeBookmark(repo, $event)" title="Remove bookmark">
+                <i class="bi bi-bookmark-fill"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- No Bookmarks Message -->
+    <div class="no-data-message" *ngIf="(favorites$ | async)?.length === 0">
+      <div class="no-data-content">
+        <svg class="no-data-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <h3 class="no-data-title">No bookmarks yet</h3>
+        <p class="no-data-description">
+          Start exploring repositories and bookmark your favorites to see them here.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

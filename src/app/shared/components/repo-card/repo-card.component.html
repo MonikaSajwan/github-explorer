@@ -1,0 +1,37 @@
+<div class="card repo-card"
+     [routerLink]="['/repo', repo.owner.login, repo.name]">
+
+  <div class="card-content">
+    <div class="repo-header">
+      <h3 class="repo-name">{{ repo.full_name }}</h3>
+      <p class="repo-description">{{ repo.description }}</p>
+    </div>
+
+    <div class="repo-footer">
+      <div class="repo-meta">
+        <div class="language-info" *ngIf="repo.language">
+          <span class="language-dot" [style.backgroundColor]="getLanguageColor(repo.language)"></span>
+          <span class="language-text">{{ repo.language }}</span>
+        </div>
+      </div>
+
+      <div class="repo-stats">
+        <div class="stat-item">
+          <i class="bi bi-star-fill stat-icon"></i>
+          <span class="stat-count">{{ repo.stargazers_count | number }}</span>
+        </div>
+
+        <div class="stat-item">
+          <i class="bi bi-git stat-icon"></i>
+          <span class="stat-count">{{ repo.forks_count | number }}</span>
+        </div>
+
+        <button class="bookmark-button" (click)="toggleFavorite($event)">
+          <i class="bi" 
+             [ngClass]="(isFavorite$ | async) ? 'bi-bookmark-fill text-warning' : 'bi-bookmark'">
+          </i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

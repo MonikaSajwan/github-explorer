@@ -1,0 +1,18 @@
+<h2>{{ owner }}/{{ repoName }}</h2>
+
+<h3>📖 README</h3>
+<markdown [data]="readme"></markdown>
+
+<h3>👥 Top Contributors</h3>
+<ul>
+  <li *ngFor="let c of contributors">
+    <img [src]="c.avatar_url" width="30" height="30" /> {{ c.login }} ({{ c.contributions }} commits)
+  </li>
+</ul>
+
+<h3>🐞 Open Issues</h3>
+<ul>
+  <li *ngFor="let i of issues">
+    <a [href]="i.html_url" target="_blank">{{ i.title }}</a> by {{ i.user.login }}
+  </li>
+</ul>

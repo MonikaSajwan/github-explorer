@@ -1,0 +1,19 @@
+// Component-specific styles for settings
+.settings-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .section {
+    gap: 1rem;
+  }
+}

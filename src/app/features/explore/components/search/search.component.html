@@ -1,0 +1,64 @@
+<div class="explore-container">
+  <!-- Search -->
+  <div class="search-section">
+    <div class="search-input-wrapper">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+      <input class="search-input" [formControl]="query" placeholder="Search GitHub repos" />
+    </div>
+  </div>
+  <!-- Filters -->
+  <div class="filters-section">
+    <div class="filters-row">
+      <!-- Language filter -->
+      <select [formControl]="languageFilter" class="form-select">
+        <option value="All">All Languages</option>
+        <option *ngFor="let lang of availableLanguages" [value]="lang">
+          {{ lang }}
+        </option>
+      </select>
+
+      <!-- Stars filter -->
+      <select [formControl]="starsFilter" class="form-select">
+        <option value="All">All Stars</option>
+        <option value=">50000">⭐ More than 50k</option>
+        <option value=">10000">⭐ More than 10k</option>
+        <option value=">1000">⭐ More than 1k</option>
+      </select>
+    </div>
+  </div>
+<!-- Loading -->
+<div *ngIf="loading" class="text-center my-5">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <p class="mt-2 text-muted">Searching repositories...</p>
+</div>
+
+<!-- Error -->
+<div *ngIf="!loading && error" class="alert alert-danger">
+  {{ error }}
+</div>
+
+<!-- No Search Query -->
+<div *ngIf="!loading && !error && repos.length === 0 && !query.value" class="text-center text-muted my-5" style="margin-top: 4rem;">
+  <i class="bi bi-github fs-1"></i>
+  <p class="mt-2">Start typing to search GitHub repositories</p>
+  <p class="text-muted small">Use the filters above to narrow down your search</p>
+</div>
+
+<!-- No Results -->
+<div *ngIf="!loading && !error && repos.length === 0 && query.value" class="text-center text-muted my-5">
+  <i class="bi bi-search fs-1"></i>
+  <p class="mt-2">No repositories found for "{{ query.value }}"</p>
+</div>
+
+  <!-- Results -->
+  <div class="results-grid" *ngIf="!loading && !error && repos.length > 0">
+    <app-repo-card *ngFor="let repo of repos" [repo]="repo"></app-repo-card>
+
+  </div>
+</div>
